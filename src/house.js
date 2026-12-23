@@ -8,7 +8,7 @@ import { W, D, WX, WZ, wz, Y0, H1, FL, Y1, H2, RISE, WH, WRISE, STACK, groundFlo
 const T = 0.14;           // stud depth
 const HP = Math.PI / 2;
 
-export function buildHouse(mats, quality) {
+export function buildHouse(mats, quality, dress = false) { // dress: every wall carries every kind of cladding, shown or hidden by its material
   const parts = {};
   const P = (n) => new Part(n, mats);
 
@@ -29,10 +29,14 @@ export function buildHouse(mats, quality) {
     const e = rise ? 0 : 0.0;
     const sh = new THREE.Shape([[-len / 2 - e, 0], [len / 2 + e, 0], [len / 2 + e, h], ...(rise ? [[0, h + rise]] : []), [-len / 2 - e, h]].map((p) => new THREE.Vector2(...p)));
     for (const o of open) sh.holes.push(new THREE.Path([[o.x, o.y], [o.x, o.y + o.h], [o.x + o.w, o.y + o.h], [o.x + o.w, o.y]].map((p) => new THREE.Vector2(...p))));
-    skin.add(clad === 'cedar' ? 'black' : clad === 'stone' ? 'limestone' : clad === 'board' ? 'siding' : 'plaster', new THREE.ExtrudeGeometry(sh, { depth: 0.1, bevelEnabled: false }));
-    const [step, bw, bt] = clad === 'cedar' ? [0.16, 0.145, 0.035] : clad === 'board' ? [0.42, 0.05, 0.03] : [0];
-    if (step) for (let px = -len / 2 + step / 2; px < len / 2; px += step)
-      for (const [a, b] of spans(px, bw / 2)) skin.box(clad === 'board' ? 'batten' : clad, px, (a + b) / 2, 0.1 + bt / 2, bw, b - a - (rise ? 0.05 : 0), bt, null, false);
+    const zone = { stone: 'low', board: 'up', cedar: 'wing' }[clad];
+    skin.add(dress ? zone + 'Wall' : clad === 'cedar' ? 'black' : clad === 'stone' ? 'limestone' : clad === 'board' ? 'siding' : 'plaster', new THREE.ExtrudeGeometry(sh, { depth: 0.1, bevelEnabled: false }));
+    const slats = (mat, step, bw, bt) => {
+      for (let px = -len / 2 + step / 2; px < len / 2; px += step)
+        for (const [a, b] of spans(px, bw / 2)) skin.box(mat, px, (a + b) / 2, 0.1 + bt / 2, bw, b - a - (rise ? 0.05 : 0), bt, null, false);
+    };
+    if (dress) steady(0, () => { slats(zone + 'Board', 0.16, 0.145, 0.035); slats(zone + 'Batten', 0.42, 0.05, 0.03); });
+    else if (clad === 'cedar') slats('cedar', 0.16, 0.145, 0.035); else if (clad === 'board') slats('batten', 0.42, 0.05, 0.03);
     extra?.(skin);
     if (!level) shell.push({ len, open, x, z, yaw });
     // Windows
@@ -43,8 +47,8 @@ export function buildHouse(mats, quality) {
       win.box(m, cx, o.y + f / 2, 0.07, o.w, f, 0.16).box(m, cx, o.y + o.h - f / 2, 0.07, o.w, f, 0.16);
       win.box(m, o.x + f / 2, cy, 0.07, f, o.h, 0.16).box(m, o.x + o.w - f / 2, cy, 0.07, f, o.h, 0.16);
       if (o.door) {
-        win.box('walnut', cx, cy, 0.05, o.w - 0.12, o.h - 0.12, 0.06);
-        for (let q = o.x + 0.2; q < o.x + o.w - 0.1; q += 0.14) win.box('choc', q, cy, 0.083, 0.012, o.h - 0.14, 0.006, null, false);
+        win.box('door', cx, cy, 0.05, o.w - 0.12, o.h - 0.12, 0.06);
+        for (let q = o.x + 0.2; q < o.x + o.w - 0.1; q += 0.14) win.box('doorLine', q, cy, 0.083, 0.012, o.h - 0.14, 0.006, null, false);
         win.box('brass', o.x + o.w - 0.2, cy - 0.1, 0.14, 0.035, 1.5, 0.035, null, false);
         continue;
       }
@@ -141,8 +145,8 @@ export function buildHouse(mats, quality) {
   parts.metalL = metalL.done({ lines: true }); parts.metalR = metalR.done({ lines: true });
   parts.deck = deck.done(); parts.rafters = rafters.done(); parts.chimney = chim.done({ lines: true });
 
-  const u = P('upper'); upperFloor(u); parts.upper = u.done();
-  const r = P('rooms'); r.walls = []; groundFloor(r); parts.rooms = r.done();
+  const u = P('upper'); steady(560, () => upperFloor(u)); parts.upper = u.done();
+  const r = P('rooms'); r.walls = []; steady(906, () => groundFloor(r, dress)); parts.rooms = r.done();
   for (const [k, f] of Object.entries({ survey: (p) => survey(p, r.walls, shell), works, grading })) { const p = P(k); f(p); parts[k] = p.done(); }
 
   // Foundation: slab with turned-down edge, pipes already through it.

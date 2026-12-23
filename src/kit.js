@@ -90,9 +90,10 @@ export function makeMaterials() {
     }),
   };
   // Finishes the Materials page can change, each starting as a copy of the house's own.
-  const roles = { roofing: 'cobalt', seam: 'cobalt', siding: 'plaster', batten: 'board', trim: 'black', floor: 'oak', paint: 'drywall', cabinet: 'walnut', island: 'cobalt', counter: 'stone' };
+  steady(0, () => Object.assign(m, cafeMaterials(S)));
+  const roles = { roofing: 'cobalt', seam: 'cobalt', siding: 'plaster', batten: 'board', trim: 'black', floor: 'oak', paint: 'drywall', cabinet: 'walnut', island: 'cobalt', counter: 'stone', splash: 'stone', kitMetal: 'brass', door: 'walnut', doorLine: 'choc', bathWall: 'bathtile', bathFloor: 'terrazzo', bathVanity: 'walnut', bathTop: 'stone', bathMetal: 'brass', tub: 'cream' };
   for (const k in roles) m[k] = m[roles[k]].clone();
-  return steady(0, () => Object.assign(m, cafeMaterials(S)));
+  return m;
 }
 
 // The coffee shop's own finishes, menus and sign.
@@ -122,8 +123,12 @@ function cafeMaterials(S) {
     g.fillStyle = '#e6e0d6'; g.fillRect(0, 0, s, s);
     for (let i = 0; i < 1100; i++) { g.fillStyle = ['#b9b1a5', '#8d8477', '#f7f3ec', '#7d97c4', '#b98d63'][Math.floor(rnd() * 5)]; g.save(); g.translate(rnd() * s, rnd() * s); g.rotate(rnd() * 6); g.fillRect(0, 0, range(4, 15), range(3, 10)); g.restore(); }
   });
+  const bathtile = canvasTex(1024, (g, s) => { // hand-glazed squares, no two quite the same white
+    g.fillStyle = '#d5d2ca'; g.fillRect(0, 0, s, s); const n = 16, a = s / n;
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { g.fillStyle = `hsl(${range(38, 50)} ${range(12, 24)}% ${range(87, 95)}%)`; g.fillRect(x * a + 1.5, y * a + 1.5, a - 3, a - 3); }
+  });
   return {
-    tile: S({ map: tile, roughness: 0.18 }), terrazzo: S({ map: terrazzo, roughness: 0.4 }),
+    bathtile: S({ map: bathtile, roughness: 0.2 }), tile: S({ map: tile, roughness: 0.18 }), terrazzo: S({ map: terrazzo, roughness: 0.4 }),
     cream: S({ color: '#f4ecdd', roughness: 0.8 }), brass: S({ color: '#c79a52', roughness: 0.28, metalness: 0.85 }),
     kraft: S({ color: '#b78d5e', roughness: 0.95 }), choc: S({ color: '#3b2418', roughness: 0.7 }), pastry: S({ color: '#cf8f45', roughness: 0.65 }),
     syrup: S({ color: '#8a4b1e', roughness: 0.15 }), jar: S({ color: '#d5dcdc', roughness: 0.1, transparent: true, opacity: 0.45, depthWrite: false }),

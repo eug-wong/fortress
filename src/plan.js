@@ -17,6 +17,7 @@ function kit(p, y) {
   const k = {
     p, y,
     b: (m, x, h, z, a, b, c, rot) => p.box(m, x, y + h, z, a, b, c, rot, false),
+    slab: (m, x, h, z, a, b, c) => p.add(m, new THREE.BoxGeometry(a, b, c), at(x, y + h, z), false), // patterns line up across pieces
     cyl: (m, x, h, z, r, t, r2 = r, seg = 22) => p.add(m, new THREE.CylinderGeometry(r2, r, t, seg), at(x, y + h, z), false),
     ball: (m, x, h, z, r, sy = 1) => p.add(m, new THREE.SphereGeometry(r, 16, 12), new THREE.Matrix4().makeScale(1, sy, 1).setPosition(x, y + h, z), false),
     rod: (m, a, b, r = 0.015) => p.rod(m, [a[0], y + a[1], a[2]], [b[0], y + b[1], b[2]], r, 8),
@@ -69,8 +70,8 @@ function kit(p, y) {
         k.b('walnut', s * (w / 2 + 0.38), 0.26, -0.85, 0.5, 0.42, 0.42); k.b('brass', s * (w / 2 + 0.38), 0.3, -0.635, 0.14, 0.02, 0.02); k.cyl('brass', s * (w / 2 + 0.38), 0.58, -0.88, 0.025, 0.24); k.cyl('glow', s * (w / 2 + 0.38), 0.78, -0.88, 0.13, 0.19, 0.09); }
     }),
     vanity: (x, z, yaw, w, bowls = 1) => k.put(x, z, yaw, () => { // back at local -z
-      k.b('walnut', 0, 0.55, 0, w, 0.5, 0.52); k.b('stone', 0, 0.83, 0, w + 0.03, 0.05, 0.55); k.b('brass', 0, 1.62, -0.235, w * 0.86, 0.95, 0.02); k.b('mirror', 0, 1.62, -0.22, w * 0.86 - 0.05, 0.9, 0.015);
-      for (let i = 0; i < bowls; i++) { const u = (i + 0.5) * (w / bowls) - w / 2; k.cyl('cream', u, 0.87, 0.02, 0.17, 0.06, 0.2); k.rod('brass', [u, 0.85, -0.2], [u, 1.08, -0.2]); k.rod('brass', [u, 1.08, -0.2], [u, 1.08, -0.06]); }
+      k.b('bathVanity', 0, 0.55, 0, w, 0.5, 0.52); k.b('bathTop', 0, 0.83, 0, w + 0.03, 0.05, 0.55); for (let i = 1; i < bowls * 2; i++) k.b('black', (w * i) / (bowls * 2) - w / 2, 0.55, 0.262, 0.008, 0.46, 0.004); for (let i = 0; i < bowls * 2; i++) k.b('bathMetal', (w * (i + 0.5)) / (bowls * 2) - w / 2, 0.72, 0.27, 0.16, 0.016, 0.02); k.b('bathMetal', 0, 1.62, -0.235, w * 0.86, 0.95, 0.02); k.b('mirror', 0, 1.62, -0.22, w * 0.86 - 0.05, 0.9, 0.015);
+      for (let i = 0; i < bowls; i++) { const u = (i + 0.5) * (w / bowls) - w / 2; k.cyl('cream', u, 0.87, 0.02, 0.17, 0.06, 0.2); k.rod('bathMetal', [u, 0.85, -0.2], [u, 1.08, -0.2]); k.rod('bathMetal', [u, 1.08, -0.2], [u, 1.08, -0.06]); }
     }),
     wc: (x, z, yaw) => k.put(x, z, yaw, () => { k.b('cream', 0, 0.55, -0.2, 0.4, 0.5, 0.17); k.b('cream', 0, 0.22, 0.06, 0.3, 0.38, 0.4); k.cyl('cream', 0, 0.42, 0.14, 0.2, 0.06, 0.21); }),
     pendant: (x, h, z, r, top) => { k.rod('black', [x, h, z], [x, top, z], 0.008); k.ball('glow', x, h, z, r); k.cyl('brass', x, h + r, z, 0.04, 0.06); },
@@ -82,11 +83,12 @@ function kit(p, y) {
   return k;
 }
 
-export function groundFloor(r) {
+export function groundFloor(r, dress) {
   const plank = (x0, x1, z0, z1) => { const n = Math.round((x1 - x0) / 0.24), b = (x1 - x0) / n; for (let i = 0; i < n; i++) r.box('floor', x0 + (i + 0.5) * b, Y0 + 0.02, (z0 + z1) / 2, b - 0.006, 0.04, z1 - z0, null, false); };
   plank(-X, W / 2, -Z, Z); plank(W / 2, W / 2 + WX - 0.16, wz - WZ / 2 + 0.16, wz + WZ / 2 - 0.16);
   const k = kit(r, Y0 + 0.04), { b, cyl, wall } = k, h = 2.92;
 
+  if (dress) { k.slab('floorTile', (W / 2 - X) / 2, 0, 0, W / 2 + X, 0.008, 2 * Z); k.slab('floorTile', W / 2 + (WX - 0.16) / 2, 0, wz, WX - 0.16, 0.008, WZ - 0.32); }
   wall('x', -1.45, -Z, Z, h, [[-1.95, -1.12, 1.35], [-0.45, 0.35, 1.3], [1.9, 3.5, 0, 2.5]]);
   wall('z', 1.1, -X, -1.45, h); wall('z', -1.0, -X, -1.45, h); wall('z', -3.3, -X, -1.45, h, [[-2.5, -1.65, -1.3]]);
   wall('x', 1.42, -0.75, Z, h, [[4.1, 5.2, 0, 2.5]]); wall('z', -0.75, 0.24, 1.48, h);
@@ -119,9 +121,9 @@ export function groundFloor(r) {
   // Kitchen: a cooking wall, a sink run under the garden window, and an island
   b('cabinet', -1.06, 1.3, -4.9, 0.66, 2.6, 0.86); b('cabinet', -1.06, 1.3, -2.42, 0.66, 2.6, 0.72); b('steel', -0.72, 1.35, -4.9, 0.03, 2.0, 0.8);
   b('black', -0.72, 1.35, -2.42, 0.03, 1.15, 0.6); b('cabinet', -1.06, 0.45, -3.62, 0.66, 0.9, 1.68); b('counter', -1.05, 0.92, -3.62, 0.7, 0.05, 1.68); b('steel', -1.03, 0.47, -3.62, 0.72, 0.88, 1.05); b('black', -1.05, 0.955, -3.62, 0.56, 0.02, 0.95);
-  b('counter', -1.375, 1.5, -3.62, 0.03, 1.1, 1.68); b('cream', -1.1, 2.35, -3.62, 0.56, 0.55, 1.15); b('brass', -1.1, 2.06, -3.62, 0.6, 0.05, 1.19);
-  b('cabinet', 1.85, 0.45, -5.0, 4.85, 0.9, 0.62); b('counter', 1.85, 0.925, -5.0, 4.9, 0.05, 0.66); b('steel', 2.1, 0.94, -5.0, 0.75, 0.03, 0.42); k.rod('brass', [2.1, 0.95, -5.2], [2.1, 1.35, -5.2]); k.rod('brass', [2.1, 1.35, -5.2], [2.1, 1.33, -4.98]);
-  for (let i = 1; i < 8; i++) b('brass', -0.5 + i * 0.6, 0.78, -4.68, 0.18, 0.018, 0.02);
+  k.slab('splash', -1.375, 1.5, -3.62, 0.03, 1.1, 1.68); b('cream', -1.1, 2.35, -3.62, 0.56, 0.55, 1.15); b('kitMetal', -1.1, 2.06, -3.62, 0.6, 0.05, 1.19);
+  b('cabinet', 1.85, 0.45, -5.0, 4.85, 0.9, 0.62); b('counter', 1.85, 0.925, -5.0, 4.9, 0.05, 0.66); b('steel', 2.1, 0.94, -5.0, 0.75, 0.03, 0.42); k.rod('kitMetal', [2.1, 0.95, -5.2], [2.1, 1.35, -5.2]); k.rod('kitMetal', [2.1, 1.35, -5.2], [2.1, 1.33, -4.98]);
+  for (let i = 1; i < 8; i++) b('kitMetal', -0.5 + i * 0.6, 0.78, -4.68, 0.18, 0.018, 0.02);
   b('island', 1.85, 0.44, -2.95, 2.9, 0.88, 0.85); b('counter', 1.85, 0.92, -2.85, 3.2, 0.06, 1.2); for (const s of [-1.57, 1.57]) b('counter', 1.85 + s, 0.45, -2.85, 0.06, 0.9, 1.2);
   for (let i = 0; i < 4; i++) { const x = 0.8 + i * 0.7; k.put(x, -1.98, Math.PI, () => { b('linen', 0, 0.66, 0, 0.42, 0.07, 0.4); b('linen', 0, 0.86, -0.19, 0.42, 0.22, 0.05); for (const u of [-0.17, 0.17]) for (const v of [-0.16, 0.16]) b('black', u, 0.32, v, 0.022, 0.63, 0.022); }); }
   for (const x of [0.95, 1.85, 2.75]) k.pendant(x, 1.95, -2.85, 0.15, h); cyl('cream', 2.5, 0.99, -2.8, 0.13, 0.08, 0.2); for (let i = 0; i < 5; i++) k.ball('hat', 2.42 + (i % 3) * 0.08, 1.05, -2.86 + (i % 2) * 0.1, 0.045); k.plant(1.1, 0.95, -2.75, 0.2, 'cobalt');
@@ -155,7 +157,7 @@ export function upperFloor(u) {
   wall('x', -1.45, -1.95, Z, h, [[-1.65, -0.85, 1.35], [0.3, 1.15, 1.35]]); wall('z', 0.05, -X, -1.45, h);
   wall('x', 1.42, -0.65, Z, h); wall('z', -0.65, 1.42, X, h, [[1.6, 2.45, -1.3]]);
   wall('z', -1.95, -X, X, h, [[-0.25, 1.15, 1.35]]);
-  wall('x', -0.65, -Z, -1.95, h, [[-3.0, -2.15, -1.35]]); wall('x', -2.5, -Z, -1.95, h, [[-3.0, -2.15, -1.35]]);
+  wall('x', -0.65, -Z, -1.95, h, [[-3.0, -2.15, -1.35]]); wall('x', -1.9, -Z, -1.95, h, [[-3.0, -2.15]]);
   // Linen cupboard at the end of the hall
   b('walnut', 4.0, 1.15, -1.3, 0.62, 2.3, 1.16); for (const s of [-0.05, 0.05]) b('brass', 3.67, 1.1, -1.3 + s, 0.03, 0.4, 0.02);
 
@@ -168,15 +170,23 @@ export function upperFloor(u) {
   // Bedroom 2, with the chimney breast
   k.fire(STACK.z, 2.42); k.bed(-3.2, 1.55, HP, 1.5, 'fabricBlue'); b('rug', -2.6, 0.008, 1.6, 2.2, 0.016, 2.6); b('walnut', -2.35, 0.74, 4.95, 1.5, 0.05, 0.55); for (const s of [-0.68, 0.68]) b('walnut', -2.35 + s, 0.36, 4.95, 0.05, 0.72, 0.5); k.chair(-2.35, 4.35, 0);
   // Hall bath
-  b('cream', -3.95, 0.3, -0.95, 0.75, 0.58, 1.75); b('stone', -3.95, 0.56, -0.95, 0.55, 0.08, 1.5); k.vanity(-2.75, -0.26, Math.PI, 1.1); k.wc(-2.5, -1.62, 0); b('terrazzo', -2.95, 0.004, -0.95, 2.8, 0.012, 1.85);
+  b('tub', -3.95, 0.3, -0.95, 0.75, 0.58, 1.75); b('stone', -3.95, 0.56, -0.95, 0.55, 0.08, 1.5); k.vanity(-2.75, -0.26, Math.PI, 1.1); k.wc(-2.5, -1.62, 0); k.slab('bathFloor', -2.95, 0.004, -0.95, 2.8, 0.012, 1.85);
   // Bedroom 3
   k.bed(2.58, 3.0, HP, 1.5, 'linen'); b('rug', 3.0, 0.008, 3.0, 2.2, 0.016, 2.6); b('walnut', 4.02, 1.05, 0.55, 0.6, 2.1, 1.8); for (const s of [-0.05, 0.05]) b('brass', 3.71, 1.05, 0.55 + s, 0.03, 0.4, 0.02); k.lounge(3.6, 4.75, -2.5); k.plant(1.85, 0, 4.95, 0.34);
   // Primary bedroom: bed faces the closet wall, garden window alongside
   k.bed(3.18, -3.62, -HP, 1.9, 'fabric'); b('rug', 2.3, 0.008, -3.62, 3.2, 0.016, 2.8); b('linen', 1.72, 0.42, -3.62, 0.45, 0.12, 1.6); for (const s of [-0.7, 0.7]) b('walnut', 1.72, 0.18, -3.62 + s, 0.4, 0.36, 0.05);
   k.lounge(0.25, -4.7, 0.9); k.plant(-0.2, 0, -3.75, 0.36);
   // Walk-in closet
-  for (const [x, s] of [[-2.2, 1], [-0.95, -1]]) { b('walnut', x, 1.0, -4.25, 0.48, 0.05, 2.0); b('walnut', x, 2.0, -4.25, 0.48, 0.05, 2.0); b('walnut', x - s * 0.22, 1.05, -4.25, 0.03, 2.1, 2.0); k.rod('brass', [x, 1.9, -5.2], [x, 1.9, -3.3]); for (let i = 0; i < 15; i++) b(['fabricBlue', 'cream', 'linen', 'kraft', 'black'][(i * 3) % 5], x, 1.47, -5.12 + i * 0.125, 0.4, 0.78, 0.05); for (let i = 0; i < 5; i++) b(['kraft', 'cream'][i % 2], x, 0.18, -5.05 + i * 0.4, 0.34, 0.3, 0.3); }
-  // Primary bath
-  b('terrazzo', -3.42, 0.004, -3.65, 1.75, 0.012, 3.25); k.cyl('cream', -3.4, 0.32, -4.75, 0.38, 0.56, 0.46, 30); k.cyl('stone', -3.4, 0.605, -4.75, 0.38, 0.012, 0.38, 30); k.rod('brass', [-2.85, 0, -4.95], [-2.85, 0.95, -4.95]); k.rod('brass', [-2.85, 0.95, -4.95], [-3.05, 0.93, -4.88]);
-  k.vanity(-4.05, -3.3, HP, 1.5, 2); k.wc(-2.85, -3.75, -HP);
+  for (const [x, s] of [[-0.97, -1]]) { b('walnut', x, 1.0, -4.25, 0.48, 0.05, 2.0); b('walnut', x, 2.0, -4.25, 0.48, 0.05, 2.0); b('walnut', x - s * 0.22, 1.05, -4.25, 0.03, 2.1, 2.0); k.rod('brass', [x, 1.9, -5.2], [x, 1.9, -3.3]); for (let i = 0; i < 15; i++) b(['fabricBlue', 'cream', 'linen', 'kraft', 'black'][(i * 3) % 5], x, 1.47, -5.12 + i * 0.125, 0.4, 0.78, 0.05); for (let i = 0; i < 5; i++) b(['kraft', 'cream'][i % 2], x, 0.18, -5.05 + i * 0.4, 0.34, 0.3, 0.3); }
+  // Primary bath: tub under the window, double vanity on the closet wall, walk-in shower at the far end
+  k.slab('bathFloor', -3.15, 0.006, -3.68, 2.38, 0.016, 3.32);
+  k.slab('bathWall', -3.15, h / 2, -2.025, 2.36, h, 0.02); k.slab('bathWall', -1.975, h / 2, -4.17, 0.02, h, 2.34);
+  k.vanity(-2.25, -4.3, -HP, 1.9, 2); for (const z of [-5.27, -3.28]) { k.rod('bathMetal', [-2.0, 1.72, z], [-2.08, 1.72, z], 0.012); k.cyl('glow', -2.08, 1.72, z, 0.04, 0.3); }
+  const bowl = new THREE.LatheGeometry([[0.001, 0], [0.31, 0], [0.36, 0.1], [0.41, 0.42], [0.43, 0.57], [0.42, 0.585], [0.395, 0.57], [0.36, 0.3], [0.28, 0.14], [0.001, 0.13]].map((q) => new THREE.Vector2(...q)), 48);
+  u.add('tub', bowl, new THREE.Matrix4().makeScale(1, 1, 1.95).setPosition(-3.72, Y1 + 0.01, -4.42), false);
+  k.rod('bathMetal', [-3.16, 0, -4.42], [-3.16, 0.92, -4.42], 0.018); k.rod('bathMetal', [-3.16, 0.92, -4.42], [-3.4, 0.9, -4.42], 0.018); k.rod('bathMetal', [-3.16, 0.7, -4.34], [-3.16, 0.7, -4.5], 0.014);
+  k.cyl('walnut', -3.16, 0.23, -5.05, 0.17, 0.44, 0.15); k.b('linen', -3.16, 0.48, -5.05, 0.24, 0.07, 0.18); k.b('cream', -3.16, 0.54, -5.05, 0.22, 0.05, 0.16); b('rug', -2.88, 0.022, -4.3, 0.45, 0.018, 1.3);
+  k.b('bathTop', -3.84, 0.03, -3.02, 1.02, 0.06, 0.1); k.b('shopglass', -3.33, 1.08, -2.53, 0.015, 2.04, 0.98); k.rod('bathMetal', [-3.33, 2.1, -3.02], [-3.33, 2.1, -2.04], 0.014); k.rod('bathMetal', [-3.33, 0.05, -3.02], [-3.33, 2.1, -3.02], 0.014);
+  k.rod('bathMetal', [-3.84, 2.18, -2.03], [-3.84, 2.18, -2.42], 0.014); k.cyl('bathMetal', -3.84, 2.15, -2.45, 0.15, 0.02); k.rod('bathMetal', [-3.52, 1.0, -2.07], [-3.52, 1.75, -2.07], 0.012); k.cyl('bathMetal', -3.84, 1.1, -2.06, 0.05, 0.05); k.b('bathTop', -4.12, 1.2, -2.03, 0.34, 0.34, 0.015); k.cyl('jar', -4.18, 1.14, -2.07, 0.03, 0.15); k.cyl('kraft', -4.06, 1.12, -2.07, 0.03, 0.12);
+  k.wc(-2.94, -2.34, Math.PI);
 }

@@ -2,15 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Materials: Fortress Development</title>
-<meta name="description" content="Try roofs, siding, stone, floors and kitchen finishes on a 3D house, then send your choices to Fortress Development.">
-<meta name="theme-color" content="#d9e4ec">
+<meta name="description" content="Design a house in 3D. Choose roofs, walls, floors, a kitchen and a bathroom, then send your choices to Fortress Development.">
+<meta name="theme-color" content="#f7f9fa">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/src/style.css">
 <link rel="stylesheet" href="/src/materials.css">
 </head>
 <body class="wardrobe">
+<h1 class="sr">Materials</h1>
 <canvas id="scene" role="img" aria-label="3D house wearing the materials you choose"></canvas>
 <header class="top">
   <a class="logo" href="/"><img src="/logo.png" alt="Fortress Development, home" width="703" height="443"></a>
@@ -23,13 +24,29 @@
   </nav>
 </header>
 <main id="closet">
-  <div class="pick">
-    <h1>Materials</h1>
-    <div id="cats" role="group" aria-label="Part of the house"></div>
-    <div class="send"><a class="btn" id="send" href="mailto:contact@fortressdevelopmentinc.com">Email these choices</a><button type="button" id="reset">Start over</button></div>
+  <div id="tools">
+    <button type="button" id="dusk" aria-pressed="false">Dusk</button>
+    <button type="button" id="mix">Surprise me</button>
+    <button type="button" id="full">Full view</button>
+    <button type="button" id="open" class="go">Your house</button>
   </div>
-  <div id="rail" role="radiogroup"></div>
+  <div id="dock">
+    <div id="areas" role="group" aria-label="Area"></div>
+    <div id="parts" role="group" aria-label="Part of the house"></div>
+    <div id="info"><p id="now" aria-live="polite"></p><p id="tip"></p></div>
+    <div id="rail" role="radiogroup"></div>
+  </div>
 </main>
+<dialog id="spec" aria-labelledby="spec-t">
+  <div class="spec-top"><h2 id="spec-t">Your house</h2><button type="button" id="close">Close</button></div>
+  <div id="list"></div>
+  <div class="spec-end">
+    <a class="btn" id="send" href="mailto:contact@fortressdevelopmentinc.com">Email it to Fortress</a>
+    <button type="button" id="photo">Save a picture</button>
+    <button type="button" id="copy">Copy link</button>
+    <button type="button" id="reset">Start over</button>
+  </div>
+</dialog>
 <script type="module" src="/src/materials.js"></script>
 </body>
 </html>
