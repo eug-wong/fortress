@@ -8,5 +8,5 @@
  {"key":"bath","name":"Primary bathroom","place":"La Crescenta","note":"A double vanity with brass fixtures, and a wet room with a freestanding tub.",
   "panes":[{"img":"bath-vanity","r":0.5625,"c":"The vanity"},{"clip":"bath-walk","r":0.5625,"c":"Walking in"},{"img":"bath-tub","r":0.5625,"c":"The wet room"}]},
  {"key":"floors","name":"Refinished floors","place":"Eagle Rock","note":"The original hardwood, sanded back and finished in a lighter white oak tone.",
-  "panes":[{"img":"floor-refinish-drum-sander-04","r":0.75,"c":"Sanding"},{"img":"floor-refinish-stripped-03","r":0.75,"c":"Sanded back"},{"img":"floor-refinish-pale-oak-06","r":0.75,"c":"The same room, finished"}]}
+  "panes":[{"img":"floor-refinish-pale-oak-06","r":0.75,"c":"Sanding"},{"img":"floor-refinish-drum-sander-04","r":0.75,"c":"The same room, finished"}]}
 ]
