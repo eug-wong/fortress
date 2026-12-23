@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materials: Fortress Development</title>
+<meta name="description" content="Try roofs, siding, stone, floors and kitchen finishes on a 3D house, then send your choices to Fortress Development.">
+<meta name="theme-color" content="#d9e4ec">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/src/style.css">
+<link rel="stylesheet" href="/src/materials.css">
+</head>
+<body class="wardrobe">
+<canvas id="scene" role="img" aria-label="3D house wearing the materials you choose"></canvas>
+<header class="top">
+  <a class="logo" href="/"><img src="/logo.png" alt="Fortress Development, home" width="703" height="443"></a>
+  <nav aria-label="Main">
+    <a href="/#services">Services</a>
+    <a href="/#work">Work</a>
+    <a href="/materials" aria-current="page">Materials</a>
+    <a href="/#people">People</a>
+    <a class="btn" href="/#contact">Contact</a>
+  </nav>
+</header>
+<main id="closet">
+  <div class="pick">
+    <h1>Materials</h1>
+    <div id="cats" role="group" aria-label="Part of the house"></div>
+    <div class="send"><a class="btn" id="send" href="mailto:contact@fortressdevelopmentinc.com">Email these choices</a><button type="button" id="reset">Start over</button></div>
+  </div>
+  <div id="rail" role="radiogroup"></div>
+</main>
+<script type="module" src="/src/materials.js"></script>
+</body>
+</html>

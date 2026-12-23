@@ -13,7 +13,7 @@ export const rnd = () => {
 export const steady = (n, f) => { const s = seed, r = f(); seed = (s + Math.imul(0x6d2b79f5, n)) | 0; return r; };
 export const range = (a, b) => a + (b - a) * rnd();
 
-function canvasTex(size, draw, srgb = true) {
+export function canvasTex(size, draw, srgb = true) {
   const c = document.createElement('canvas');
   c.width = c.height = size;
   draw(c.getContext('2d'), size);
@@ -24,7 +24,7 @@ function canvasTex(size, draw, srgb = true) {
   return t;
 }
 
-const grain = (base, dark, n = 90) => canvasTex(512, (g, s) => {
+export const grain = (base, dark, n = 90) => canvasTex(512, (g, s) => {
   g.fillStyle = base; g.fillRect(0, 0, s, s);
   for (let i = 0; i < n; i++) {
     const y = rnd() * s, a = range(1, 6);
@@ -34,7 +34,7 @@ const grain = (base, dark, n = 90) => canvasTex(512, (g, s) => {
     g.stroke();
   }
 });
-const speckle = (base, amt, n = 9000, big = 2) => canvasTex(512, (g, s) => {
+export const speckle = (base, amt, n = 9000, big = 2) => canvasTex(512, (g, s) => {
   g.fillStyle = base; g.fillRect(0, 0, s, s);
   for (let i = 0; i < n; i++) {
     g.globalAlpha = rnd() * amt; g.fillStyle = rnd() > 0.5 ? '#fff' : '#000';
@@ -89,6 +89,9 @@ export function makeMaterials() {
       envMapIntensity: 1.6, depthWrite: false, emissive: '#ffb45e', emissiveIntensity: 0,
     }),
   };
+  // Finishes the Materials page can change, each starting as a copy of the house's own.
+  const roles = { roofing: 'cobalt', seam: 'cobalt', siding: 'plaster', batten: 'board', trim: 'black', floor: 'oak', paint: 'drywall', cabinet: 'walnut', island: 'cobalt', counter: 'stone' };
+  for (const k in roles) m[k] = m[roles[k]].clone();
   return steady(0, () => Object.assign(m, cafeMaterials(S)));
 }
 

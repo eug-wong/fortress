@@ -1,0 +1,47 @@
+/* The wardrobe: parts of the house on the left, samples hanging from a rail along the bottom */
+.wardrobe { height: 100dvh; overflow: hidden; }
+.wardrobe #scene { height: 100%; touch-action: none; cursor: grab; } .wardrobe #scene:active { cursor: grabbing; }
+.top nav a[aria-current] { color: var(--cobalt); }
+.wardrobe .top { background: var(--paper); height: 104px; }
+#closet { position: fixed; inset: 0; display: grid; grid-template: minmax(0, 1fr) auto / clamp(310px, 27vw, 430px) minmax(0, 1fr); }
+.pick { grid-row: 1 / -1; display: flex; flex-direction: column; padding: 124px 28px 24px var(--gut); background: var(--paper); overflow-y: auto; pointer-events: auto; }
+.pick h1 { font-size: clamp(36px, 3.4vw, 56px); }
+#cats { margin-top: clamp(10px, 2.4vh, 26px); } #cats h2 { font-size: 16px; font-weight: 560; letter-spacing: 0; line-height: 1.3; margin: clamp(10px, 2.4vh, 26px) 0 4px; }
+.wardrobe button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; pointer-events: auto; }
+#cats button { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 12px; width: 100%; padding: clamp(3px, .8vh, 9px) 0; font-size: 19px; line-height: 1.25; font-weight: 500; letter-spacing: -.01em; opacity: .66; transition: opacity .15s, font-stretch .4s var(--out); }
+#cats button:hover { opacity: 1; } #cats button[aria-pressed=true] { opacity: 1; color: var(--cobalt); font-stretch: 112%; }
+#cats span { font-size: 15px; font-weight: 400; font-stretch: 100%; letter-spacing: 0; color: var(--ink); }
+.send { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: clamp(12px, 2.6vh, 28px); } .send button { padding: 10px 0; font-size: 16px; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+
+#rail { grid-area: 2 / 2; min-width: 0; pointer-events: auto; position: relative; display: flex; align-items: flex-start; gap: 14px; padding: 20px var(--gut) 30px 28px; overflow-x: auto; background: var(--paper); overscroll-behavior-x: contain; scrollbar-width: none; }
+#rail::-webkit-scrollbar { display: none; }
+#rail > i { position: absolute; left: 0; top: 20px; height: 7px; border-radius: 4px; background: linear-gradient(#e6c481, #b98a41 55%, #8d6729); }
+.hang { position: relative; flex: none; width: 126px; padding: 26px 0 0; transform-origin: 50% 3px; transform: rotate(calc(var(--swing, 0) * 1deg)); }
+.wardrobe .hang { text-align: center; font-size: 16px; line-height: 1.25; }
+.hang::before { content: ''; position: absolute; left: 50%; top: -5px; width: 15px; height: 15px; margin-left: -7.5px; border: 2px solid #5b6470; border-radius: 50%; }
+.hang::after { content: ''; position: absolute; left: 50%; top: 10px; width: 2px; height: 30px; margin-left: -1px; background: #5b6470; transition: height .35s var(--out); }
+.hang canvas { position: relative; display: block; width: 100%; height: 150px; border-radius: 3px; box-shadow: 0 10px 18px -8px #0c1b3366, inset 0 0 0 1px #0000001a; transition: transform .35s var(--out), box-shadow .35s; }
+.hang b, .hang small { display: block; transition: transform .35s var(--out); } .hang b { font-weight: 560; margin-top: 10px; } .hang small { font-size: 14px; }
+.hang:hover canvas { transform: translateY(4px); }
+.hang[aria-checked=true] canvas { transform: translateY(12px); box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--cobalt), 0 18px 26px -10px #0c1b3388; }
+.hang[aria-checked=true]::after { height: 40px; } .hang[aria-checked=true] :is(b, small) { transform: translateY(14px); } .hang[aria-checked=true] b { color: var(--cobalt); }
+.hang:focus-visible { outline-offset: -2px; }
+@keyframes hang-in { from { translate: 90px 0; opacity: 0; rotate: -9deg; } 60% { rotate: 3deg; } to { translate: 0 0; opacity: 1; rotate: 0deg; } }
+#rail.new .hang { animation: hang-in .6s var(--out) backwards; animation-delay: calc(var(--i) * 35ms); }
+.flat .wardrobe #scene, .flat #scene { display: none; }
+
+@media (max-width: 1100px) and (max-aspect-ratio: 1/1) {
+  .wardrobe .top { height: 92px; background: none; } #closet { grid-template: 1fr auto auto auto / minmax(0, 1fr); }
+  .pick { display: contents; } .pick h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #cats { grid-area: 2 / 1; min-width: 0; display: flex; gap: 22px; margin: 0; padding: 6px var(--gut) 4px; overflow-x: auto; scrollbar-width: none; pointer-events: auto; background: var(--paper); } #cats::-webkit-scrollbar { display: none; }
+  #cats h2, #cats span { display: none; } #cats button { display: flex; flex: none; width: auto; min-height: 44px; align-items: center; font-size: 18px; white-space: nowrap; }
+  #rail { grid-area: 3 / 1; padding: 10px var(--gut) 22px; gap: 12px; } #rail > i { top: 10px; }
+  .hang { width: 104px; } .hang canvas { height: clamp(84px, 16dvh, 140px); } .wardrobe .hang { font-size: 15px; } 
+  .send { grid-area: 4 / 1; margin: 0; padding: 4px var(--gut) max(16px, env(safe-area-inset-bottom)); justify-content: space-between; background: var(--paper); pointer-events: auto; } .send button { min-height: 44px; }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .wardrobe .top { height: 58px; } #closet { grid-template-columns: 250px minmax(0, 1fr); } .pick { padding: 62px 16px 10px var(--gut); } .pick h1, #cats h2, #cats span { display: none; }
+  #cats { margin: 0; overflow-y: auto; pointer-events: auto; } #cats button { font-size: 16px; min-height: 34px; align-items: center; } .send { margin-top: 6px; } .send .btn { white-space: nowrap; font-size: 15px; padding: 9px 14px; } .send button { display: none; }
+  #rail { padding-block: 8px 22px; } #rail > i { top: 8px; } .hang { width: 84px; padding-top: 18px; } .hang canvas { height: 50px; } .hang small { display: none; } .hang b { margin-top: 6px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { #rail.new .hang { animation: none; } .hang { transform: none; } }

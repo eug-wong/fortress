@@ -29,17 +29,17 @@ export function buildHouse(mats, quality) {
     const e = rise ? 0 : 0.0;
     const sh = new THREE.Shape([[-len / 2 - e, 0], [len / 2 + e, 0], [len / 2 + e, h], ...(rise ? [[0, h + rise]] : []), [-len / 2 - e, h]].map((p) => new THREE.Vector2(...p)));
     for (const o of open) sh.holes.push(new THREE.Path([[o.x, o.y], [o.x, o.y + o.h], [o.x + o.w, o.y + o.h], [o.x + o.w, o.y]].map((p) => new THREE.Vector2(...p))));
-    skin.add(clad === 'cedar' ? 'black' : clad === 'stone' ? 'limestone' : 'plaster', new THREE.ExtrudeGeometry(sh, { depth: 0.1, bevelEnabled: false }));
+    skin.add(clad === 'cedar' ? 'black' : clad === 'stone' ? 'limestone' : clad === 'board' ? 'siding' : 'plaster', new THREE.ExtrudeGeometry(sh, { depth: 0.1, bevelEnabled: false }));
     const [step, bw, bt] = clad === 'cedar' ? [0.16, 0.145, 0.035] : clad === 'board' ? [0.42, 0.05, 0.03] : [0];
     if (step) for (let px = -len / 2 + step / 2; px < len / 2; px += step)
-      for (const [a, b] of spans(px, bw / 2)) skin.box(clad, px, (a + b) / 2, 0.1 + bt / 2, bw, b - a - (rise ? 0.05 : 0), bt, null, false);
+      for (const [a, b] of spans(px, bw / 2)) skin.box(clad === 'board' ? 'batten' : clad, px, (a + b) / 2, 0.1 + bt / 2, bw, b - a - (rise ? 0.05 : 0), bt, null, false);
     extra?.(skin);
     if (!level) shell.push({ len, open, x, z, yaw });
     // Windows
     const win = P('win').frame(x, y, z, yaw);
     for (const o of open) {
       if (o.bare) continue; // an opening between rooms
-      const f = 0.07, cx = o.x + o.w / 2, cy = o.y + o.h / 2, m = 'black';
+      const f = 0.07, cx = o.x + o.w / 2, cy = o.y + o.h / 2, m = 'trim';
       win.box(m, cx, o.y + f / 2, 0.07, o.w, f, 0.16).box(m, cx, o.y + o.h - f / 2, 0.07, o.w, f, 0.16);
       win.box(m, o.x + f / 2, cy, 0.07, f, o.h, 0.16).box(m, o.x + o.w - f / 2, cy, 0.07, f, o.h, 0.16);
       if (o.door) {
@@ -49,8 +49,8 @@ export function buildHouse(mats, quality) {
         continue;
       }
       win.box('glass', cx, cy, 0.06, o.w - f, o.h - f, 0.02, null, false);
-      for (let i = 1; i < (o.nx || 1); i++) win.box('black', o.x + (o.w * i) / o.nx, cy, 0.07, 0.045, o.h, 0.1);
-      for (let i = 1; i < (o.ny || 1); i++) win.box('black', cx, o.y + (o.h * i) / o.ny, 0.07, o.w, 0.03, 0.08);
+      for (let i = 1; i < (o.nx || 1); i++) win.box('trim', o.x + (o.w * i) / o.nx, cy, 0.07, 0.045, o.h, 0.1);
+      for (let i = 1; i < (o.ny || 1); i++) win.box('trim', cx, o.y + (o.h * i) / o.ny, 0.07, o.w, 0.03, 0.08);
     }
     const dir = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw));
     faces.push({ level, dir, skin: skin.done({ lines: true }), win: win.done({ lines: true }) });
@@ -82,7 +82,7 @@ export function buildHouse(mats, quality) {
   wall({ ...g0, len: W, x: 0, z: D / 2, yaw: 0, open: [
     { x: -1.35, y: 0.02, w: 0.75, h: 2.85 }, { x: -0.56, y: 0.02, w: 1.12, h: 2.85, door: true }, { x: 0.6, y: 0.02, w: 0.75, h: 2.85 },
     { x: -3.75, y: 0.3, w: 1.7, h: 2.57, nx: 2 }, { x: 2.05, y: 0.3, w: 1.7, h: 2.57, nx: 2 }],
-    extra: (s) => { s.box('black', 0, 3.06, 0.95, 4.1, 0.1, 1.75).box('cedar', 0, 3.0, 0.95, 3.96, 0.03, 1.62); for (const q of [-1.85, 1.85]) s.box('black', q, 1.5, 1.68, 0.09, 3.05, 0.09); } });
+    extra: (s) => { s.box('trim', 0, 3.06, 0.95, 4.1, 0.1, 1.75).box('cedar', 0, 3.0, 0.95, 3.96, 0.03, 1.62); for (const q of [-1.85, 1.85]) s.box('trim', q, 1.5, 1.68, 0.09, 3.05, 0.09); } });
   wall({ ...g0, len: D + 0.2, x: -W / 2, z: 0, yaw: -HP, open: [
     { x: 1.75, y: 0.9, w: 1.1, h: 1.95 }, { x: -0.2, y: 1.6, w: 0.6, h: 1.1 }, { x: -4.9, y: 1.2, w: 1.1, h: 1.5 }] });
   wall({ ...g0, len: D + 0.2, x: W / 2, z: 0, yaw: HP, open: [
@@ -115,11 +115,11 @@ export function buildHouse(mats, quality) {
       const m = yaw ? (s > 0 ? metalR : metalR) : s > 0 ? metalR : metalL;
       place(m, s);
       const span = (h) => { const t = h * Math.tan(a); return [s * (L - t) / 2, L + t]; }; // each layer runs up to meet at the ridge
-      m.box('cobalt', span(0.34)[0], 0.34, zc, span(0.34)[1], 0.05, len);
-      m.box('black', s * (L + 0.02), 0.2, zc, 0.04, 0.36, len + 0.08, null, false); // eave and rake trim
-      for (const q of yaw ? [1] : [-1, 1]) m.box('black', span(0.2)[0], 0.2, zc + q * (len / 2 + 0.02), span(0.2)[1], 0.32, 0.04, null, false);
-      m.box('cobalt', s * (0.11 - 0.42 * Math.tan(a)), 0.43, zc, 0.24, 0.03, len + 0.04, null, false);
-      for (let q = -len / 2 + 0.02; q <= len / 2; q += (len - 0.04) / Math.round(len / 0.45)) m.box('cobalt', span(0.385)[0], 0.385, zc + q, span(0.385)[1], 0.06, 0.03, null, false);
+      m.box('roofing', span(0.34)[0], 0.34, zc, span(0.34)[1], 0.05, len);
+      m.box('trim', s * (L + 0.02), 0.2, zc, 0.04, 0.36, len + 0.08, null, false); // eave and rake trim
+      for (const q of yaw ? [1] : [-1, 1]) m.box('trim', span(0.2)[0], 0.2, zc + q * (len / 2 + 0.02), span(0.2)[1], 0.32, 0.04, null, false);
+      m.box('roofing', s * (0.11 - 0.42 * Math.tan(a)), 0.43, zc, 0.24, 0.03, len + 0.04, null, false);
+      for (let q = -len / 2 + 0.02; q <= len / 2; q += (len - 0.04) / Math.round(len / 0.45)) m.box('seam', span(0.385)[0], 0.385, zc + q, span(0.385)[1], 0.06, 0.03, null, false);
       place(deck, s);
       const n = Math.round(len / 1.3), n2 = 3;
       for (let i = 0; i < n; i++) for (let j = 0; j < n2; j++)
@@ -157,9 +157,9 @@ export function buildHouse(mats, quality) {
   // Steel and cedar pergola over the terrace, set for an outdoor lunch
   const g = P('pergola');
   const [gx0, gx1, gz0, gz1] = [5.5, 11.3, 2.2, 5.3], gm = (gx0 + gx1) / 2, gc = (gz0 + gz1) / 2;
-  for (const x of [gx0, gx1]) for (const z of [gz0, gz1]) g.box('black', x, 1.4, z, 0.12, 2.65, 0.12);
-  for (const z of [gz0, gz1]) g.box('black', gm, 2.75, z, gx1 - gx0 + 0.12, 0.18, 0.12);
-  for (const x of [gx0, gx1]) g.box('black', x, 2.75, gc, 0.12, 0.18, gz1 - gz0);
+  for (const x of [gx0, gx1]) for (const z of [gz0, gz1]) g.box('trim', x, 1.4, z, 0.12, 2.65, 0.12);
+  for (const z of [gz0, gz1]) g.box('trim', gm, 2.75, z, gx1 - gx0 + 0.12, 0.18, 0.12);
+  for (const x of [gx0, gx1]) g.box('trim', x, 2.75, gc, 0.12, 0.18, gz1 - gz0);
   for (let x = gx0 + 0.2; x < gx1 - 0.1; x += 0.27) g.box('cedar', x, 2.77, gc, 0.045, 0.15, gz1 - gz0 - 0.12, null, false);
   g.box('oak', 7.3, 0.8, gc, 2.6, 0.06, 1.0); for (const x of [6.3, 8.3]) g.box('oak', x, 0.44, gc, 0.09, 0.7, 0.75);
   for (let i = 0; i < 4; i++) for (const q of [-1, 1]) { const x = 6.35 + i * 0.63, z = gc + q * 0.82; g.box('oak', x, 0.5, z, 0.46, 0.05, 0.44, null, false).box('linen', x, 0.55, z, 0.42, 0.06, 0.4, null, false).box('oak', x, 0.78, z + q * 0.21, 0.46, 0.3, 0.04, null, false); for (const a of [-0.19, 0.19]) for (const c of [-0.18, 0.18]) g.box('oak', x + a, 0.29, z + c, 0.04, 0.42, 0.04, null, false); }

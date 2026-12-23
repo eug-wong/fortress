@@ -25,7 +25,7 @@ function kit(p, y) {
     // A partition with doors: [from, to, swing] ; no swing means a cased opening.
     wall: (axis, at0, a, b, h, doors = []) => {
       p.walls?.push([axis, at0, a, b, doors]);
-      const seg = (u0, u1, v0, v1, m = 'drywall', t = 0.12) => u1 - u0 > 0.01 && (axis === 'x'
+      const seg = (u0, u1, v0, v1, m = 'paint', t = 0.12) => u1 - u0 > 0.01 && (axis === 'x'
         ? k.b(m, at0, (v0 + v1) / 2, (u0 + u1) / 2, t, v1 - v0, u1 - u0) : k.b(m, (u0 + u1) / 2, (v0 + v1) / 2, at0, u1 - u0, v1 - v0, t));
       let c = a;
       for (const [d0, d1, swing, top = 2.25] of doors) {
@@ -83,7 +83,7 @@ function kit(p, y) {
 }
 
 export function groundFloor(r) {
-  const plank = (x0, x1, z0, z1) => { const n = Math.round((x1 - x0) / 0.24), b = (x1 - x0) / n; for (let i = 0; i < n; i++) r.box('oak', x0 + (i + 0.5) * b, Y0 + 0.02, (z0 + z1) / 2, b - 0.006, 0.04, z1 - z0, null, false); };
+  const plank = (x0, x1, z0, z1) => { const n = Math.round((x1 - x0) / 0.24), b = (x1 - x0) / n; for (let i = 0; i < n; i++) r.box('floor', x0 + (i + 0.5) * b, Y0 + 0.02, (z0 + z1) / 2, b - 0.006, 0.04, z1 - z0, null, false); };
   plank(-X, W / 2, -Z, Z); plank(W / 2, W / 2 + WX - 0.16, wz - WZ / 2 + 0.16, wz + WZ / 2 - 0.16);
   const k = kit(r, Y0 + 0.04), { b, cyl, wall } = k, h = 2.92;
 
@@ -94,7 +94,7 @@ export function groundFloor(r) {
   // Stair: 18 risers up to the gallery, closed in below for storage.
   for (let i = 0; i < 17; i++) {
     const z = 3.92 - i * 0.272, y = (i + 1) * 0.183;
-    b('oak', 0.8, y - 0.02, z, 1.12, 0.045, 0.31); b('drywall', 0.82, (y - 0.04) / 2, z, 1.06, y - 0.04, 0.272);
+    b('floor', 0.8, y - 0.02, z, 1.12, 0.045, 0.31); b('paint', 0.82, (y - 0.04) / 2, z, 1.06, y - 0.04, 0.272);
     k.rod('black', [0.29, y, z], [0.29, y + 0.92, z], 0.009);
   }
   k.rod('brass', [0.29, 1.12, 4.0], [0.29, 4.2, -0.58], 0.024); k.rod('black', [0.29, 0, 4.0], [0.29, 1.12, 4.0], 0.02);
@@ -117,12 +117,12 @@ export function groundFloor(r) {
   b('walnut', -4.05, 0.45, -4.6, 0.45, 0.08, 1.3); b('walnut', -4.25, 1.2, -4.6, 0.05, 1.6, 1.3); for (let i = 0; i < 4; i++) b('brass', -4.18, 1.6, -5.05 + i * 0.3, 0.1, 0.03, 0.03);
 
   // Kitchen: a cooking wall, a sink run under the garden window, and an island
-  b('walnut', -1.06, 1.3, -4.9, 0.66, 2.6, 0.86); b('walnut', -1.06, 1.3, -2.42, 0.66, 2.6, 0.72); b('steel', -0.72, 1.35, -4.9, 0.03, 2.0, 0.8);
-  b('black', -0.72, 1.35, -2.42, 0.03, 1.15, 0.6); b('walnut', -1.06, 0.45, -3.62, 0.66, 0.9, 1.68); b('stone', -1.05, 0.92, -3.62, 0.7, 0.05, 1.68); b('steel', -1.03, 0.47, -3.62, 0.72, 0.88, 1.05); b('black', -1.05, 0.955, -3.62, 0.56, 0.02, 0.95);
-  b('stone', -1.375, 1.5, -3.62, 0.03, 1.1, 1.68); b('cream', -1.1, 2.35, -3.62, 0.56, 0.55, 1.15); b('brass', -1.1, 2.06, -3.62, 0.6, 0.05, 1.19);
-  b('walnut', 1.85, 0.45, -5.0, 4.85, 0.9, 0.62); b('stone', 1.85, 0.925, -5.0, 4.9, 0.05, 0.66); b('steel', 2.1, 0.94, -5.0, 0.75, 0.03, 0.42); k.rod('brass', [2.1, 0.95, -5.2], [2.1, 1.35, -5.2]); k.rod('brass', [2.1, 1.35, -5.2], [2.1, 1.33, -4.98]);
+  b('cabinet', -1.06, 1.3, -4.9, 0.66, 2.6, 0.86); b('cabinet', -1.06, 1.3, -2.42, 0.66, 2.6, 0.72); b('steel', -0.72, 1.35, -4.9, 0.03, 2.0, 0.8);
+  b('black', -0.72, 1.35, -2.42, 0.03, 1.15, 0.6); b('cabinet', -1.06, 0.45, -3.62, 0.66, 0.9, 1.68); b('counter', -1.05, 0.92, -3.62, 0.7, 0.05, 1.68); b('steel', -1.03, 0.47, -3.62, 0.72, 0.88, 1.05); b('black', -1.05, 0.955, -3.62, 0.56, 0.02, 0.95);
+  b('counter', -1.375, 1.5, -3.62, 0.03, 1.1, 1.68); b('cream', -1.1, 2.35, -3.62, 0.56, 0.55, 1.15); b('brass', -1.1, 2.06, -3.62, 0.6, 0.05, 1.19);
+  b('cabinet', 1.85, 0.45, -5.0, 4.85, 0.9, 0.62); b('counter', 1.85, 0.925, -5.0, 4.9, 0.05, 0.66); b('steel', 2.1, 0.94, -5.0, 0.75, 0.03, 0.42); k.rod('brass', [2.1, 0.95, -5.2], [2.1, 1.35, -5.2]); k.rod('brass', [2.1, 1.35, -5.2], [2.1, 1.33, -4.98]);
   for (let i = 1; i < 8; i++) b('brass', -0.5 + i * 0.6, 0.78, -4.68, 0.18, 0.018, 0.02);
-  b('cobalt', 1.85, 0.44, -2.95, 2.9, 0.88, 0.85); b('stone', 1.85, 0.92, -2.85, 3.2, 0.06, 1.2); for (const s of [-1.57, 1.57]) b('stone', 1.85 + s, 0.45, -2.85, 0.06, 0.9, 1.2);
+  b('island', 1.85, 0.44, -2.95, 2.9, 0.88, 0.85); b('counter', 1.85, 0.92, -2.85, 3.2, 0.06, 1.2); for (const s of [-1.57, 1.57]) b('counter', 1.85 + s, 0.45, -2.85, 0.06, 0.9, 1.2);
   for (let i = 0; i < 4; i++) { const x = 0.8 + i * 0.7; k.put(x, -1.98, Math.PI, () => { b('linen', 0, 0.66, 0, 0.42, 0.07, 0.4); b('linen', 0, 0.86, -0.19, 0.42, 0.22, 0.05); for (const u of [-0.17, 0.17]) for (const v of [-0.16, 0.16]) b('black', u, 0.32, v, 0.022, 0.63, 0.022); }); }
   for (const x of [0.95, 1.85, 2.75]) k.pendant(x, 1.95, -2.85, 0.15, h); cyl('cream', 2.5, 0.99, -2.8, 0.13, 0.08, 0.2); for (let i = 0; i < 5; i++) k.ball('hat', 2.42 + (i % 3) * 0.08, 1.05, -2.86 + (i % 2) * 0.1, 0.045); k.plant(1.1, 0.95, -2.75, 0.2, 'cobalt');
 
@@ -141,7 +141,7 @@ export function groundFloor(r) {
 }
 
 // Joists and boards for the upper floor, with the foyer void and stairwell left open.
-export function structure(u, boards = 'oak') {
+export function structure(u, boards = 'floor') {
   const holes = [VOID, WELL], cut = (a, b, list) => list.reduce((s, [p, q]) => s.flatMap(([m, n]) => [[m, Math.min(n, p)], [Math.max(m, q), n]]).filter(([m, n]) => n - m > 0.02), [[a, b]]);
   for (let z = -Z + 0.05; z <= Z; z += 0.45) for (const [a, b] of cut(-X, X, holes.filter((o) => z > o.z0 - 0.03 && z < o.z1 + 0.03).map((o) => [o.x0, o.x1]))) u.box('pine', (a + b) / 2, Y1 - 0.17, z, b - a, 0.22, 0.05, null, false);
   const n = 34, w = (2 * X) / n;
