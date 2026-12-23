@@ -1,0 +1,320 @@
+[
+ {
+  "key": "homes",
+  "label": "Homes",
+  "items": [
+   {
+    "f": "residential-16",
+    "c": "Living and dining, opened up",
+    "w": 2000,
+    "h": 1324,
+    "s": 1000
+   },
+   {
+    "f": "residential-03",
+    "c": "Kitchen with quartz island",
+    "w": 2000,
+    "h": 1210,
+    "s": 1000
+   },
+   {
+    "f": "residential-14",
+    "c": "Bath with soaking tub and glass shower",
+    "w": 2000,
+    "h": 1499,
+    "s": 1000
+   },
+   {
+    "f": "residential-12",
+    "c": "Pool and spa",
+    "w": 2000,
+    "h": 1597,
+    "s": 900
+   },
+   {
+    "f": "residential-17",
+    "c": "Glass wine room at the entry",
+    "w": 2000,
+    "h": 1287,
+    "s": 1000
+   },
+   {
+    "f": "residential-02",
+    "c": "Navy kitchen",
+    "w": 2000,
+    "h": 2000,
+    "s": 1000
+   },
+   {
+    "f": "residential-15",
+    "c": "Staircase with wrought iron railing",
+    "w": 1600,
+    "h": 2000,
+    "s": 800
+   },
+   {
+    "f": "residential-09",
+    "c": "Marble tile shower",
+    "w": 2000,
+    "h": 2000,
+    "s": 1000
+   },
+   {
+    "f": "residential-18",
+    "c": "Bedroom and fireplace, before and after",
+    "w": 2000,
+    "h": 2000,
+    "s": 1000
+   },
+   {
+    "f": "residential-06",
+    "c": "Kitchen with island cooktop",
+    "w": 2000,
+    "h": 1500,
+    "s": 900
+   },
+   {
+    "f": "residential-19",
+    "c": "Living and dining",
+    "w": 2000,
+    "h": 1264,
+    "s": 1000
+   },
+   {
+    "f": "residential-04",
+    "c": "White kitchen",
+    "w": 2000,
+    "h": 1500,
+    "s": 900
+   },
+   {
+    "f": "residential-08",
+    "c": "Bath with walk-in shower",
+    "w": 2000,
+    "h": 1776,
+    "s": 1000
+   },
+   {
+    "f": "residential-10",
+    "c": "Bath with subway tile",
+    "w": 1499,
+    "h": 2000,
+    "s": 675
+   },
+   {
+    "f": "residential-11",
+    "c": "Bath with pebble shower floor",
+    "w": 2000,
+    "h": 1329,
+    "s": 1000
+   },
+   {
+    "f": "residential-05",
+    "c": "Pool resurfacing",
+    "w": 2000,
+    "h": 1998,
+    "s": 1000
+   },
+   {
+    "f": "fireplace-patterned-tile-01",
+    "c": "Fireplace tile, San Marino",
+    "w": 2000,
+    "h": 1522,
+    "s": 900
+   }
+  ]
+ },
+ {
+  "key": "business",
+  "label": "Businesses",
+  "items": [
+   {
+    "f": "commercial-10",
+    "c": "Lobby for New Wave Lending Group",
+    "w": 2000,
+    "h": 1125,
+    "s": 900
+   },
+   {
+    "f": "commercial-07",
+    "c": "Salon build-out",
+    "w": 1500,
+    "h": 2000,
+    "s": 675
+   },
+   {
+    "f": "commercial-01",
+    "c": "Glass-front offices",
+    "w": 2000,
+    "h": 1500,
+    "s": 900
+   },
+   {
+    "f": "commercial-11",
+    "c": "Epoxy floor",
+    "w": 1500,
+    "h": 2000,
+    "s": 675
+   },
+   {
+    "f": "commercial-05",
+    "c": "Lounge with stone walls",
+    "w": 2000,
+    "h": 1500,
+    "s": 900
+   },
+   {
+    "f": "commercial-02",
+    "c": "Treatment room",
+    "w": 2000,
+    "h": 1500,
+    "s": 1000
+   },
+   {
+    "f": "commercial-03",
+    "c": "Commercial restroom",
+    "w": 2000,
+    "h": 2000,
+    "s": 1000
+   },
+   {
+    "f": "commercial-04",
+    "c": "Wood slat wall, during installation",
+    "w": 2000,
+    "h": 2000,
+    "s": 1000
+   },
+   {
+    "f": "commercial-12",
+    "c": "Repairs at McDonald’s",
+    "w": 1036,
+    "h": 2000,
+    "s": 466
+   },
+   {
+    "f": "commercial-09",
+    "c": "Demolition and prep",
+    "w": 2000,
+    "h": 1500,
+    "s": 900
+   }
+  ]
+ },
+ {
+  "key": "outside",
+  "label": "Outside",
+  "items": [
+   {
+    "f": "exterior-08",
+    "c": "Pavers with turf joints",
+    "w": 1500,
+    "h": 2000,
+    "s": 750
+   },
+   {
+    "f": "exterior-09",
+    "c": "Stucco and covered patio",
+    "w": 1406,
+    "h": 2000,
+    "s": 633
+   },
+   {
+    "f": "exterior-04",
+    "c": "Stucco and paver courtyard",
+    "w": 2000,
+    "h": 1500,
+    "s": 900
+   },
+   {
+    "f": "exterior-06",
+    "c": "Pergola and patio",
+    "w": 2000,
+    "h": 1500,
+    "s": 900
+   },
+   {
+    "f": "landscape-02",
+    "c": "Backyard turf",
+    "w": 1500,
+    "h": 2000,
+    "s": 675
+   },
+   {
+    "f": "landscape-01",
+    "c": "Front yard cleanup, before and after",
+    "w": 2000,
+    "h": 1545,
+    "s": 900
+   },
+   {
+    "f": "landscape-05",
+    "c": "Turf installation",
+    "w": 2000,
+    "h": 1499,
+    "s": 1000
+   },
+   {
+    "f": "landscape-06",
+    "c": "Turf installation",
+    "w": 1500,
+    "h": 2000,
+    "s": 750
+   },
+   {
+    "f": "landscape-03",
+    "c": "Front lawn turf",
+    "w": 1500,
+    "h": 2000,
+    "s": 675
+   },
+   {
+    "f": "exterior-10",
+    "c": "Exterior sandblasting",
+    "w": 2000,
+    "h": 1500,
+    "s": 1000
+   }
+  ]
+ },
+ {
+  "key": "progress",
+  "label": "In progress",
+  "items": [
+   {
+    "f": "exterior-03",
+    "c": "Framing and roof joists",
+    "w": 1500,
+    "h": 2000,
+    "s": 675
+   },
+   {
+    "f": "commercial-13",
+    "c": "Grading",
+    "w": 1500,
+    "h": 2000,
+    "s": 750
+   },
+   {
+    "f": "exterior-07",
+    "c": "Framed room",
+    "w": 2000,
+    "h": 1500,
+    "s": 900
+   },
+   {
+    "f": "exterior-01",
+    "c": "Insulation",
+    "w": 1600,
+    "h": 1200,
+    "s": 1000
+   },
+   {
+    "f": "exterior-02",
+    "c": "Stucco repair",
+    "w": 2000,
+    "h": 1500,
+    "s": 900
+   }
+  ]
+ }
+]

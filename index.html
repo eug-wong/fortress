@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortress Development: homes and businesses, built well</title>
+<meta name="description" content="Fortress Development builds and remodels homes and businesses. Scroll to take a house apart and see how it goes together.">
+<meta name="theme-color" content="#d9e4ec">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<a class="skip" href="#services">Skip to services</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="callouts" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="logo" href="#top"><img src="/logo.png" alt="Fortress Development, home" width="703" height="443"></a>
+  <nav aria-label="Main">
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#people">People</a>
+    <a class="btn" href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" data-pose="hero">
+    <div class="copy">
+      <h1>Built well, all the way through.</h1>
+      <p>Fortress Development builds and remodels homes and businesses. Scroll to take this one apart.</p>
+    </div>
+  </section>
+
+  <section class="step" data-pose="roof"><div class="copy">
+    <h2>Roof</h2>
+    <p>Standing-seam metal over plywood, over rafters. Three layers, and from the street you only ever see one.</p>
+  </div></section>
+  <section class="step" data-pose="walls"><div class="copy">
+    <h2>Walls</h2>
+    <p>The siding keeps the weather out. The openings decide where the light comes in.</p>
+  </div></section>
+  <section class="step" data-pose="frame"><div class="copy">
+    <h2>Frame</h2>
+    <p>Studs, headers and plates. Nobody sees it once the walls close, and everything else hangs from it.</p>
+  </div></section>
+  <section class="step" data-pose="rooms"><div class="copy">
+    <h2>Rooms</h2>
+    <p>Where the kitchen goes, which way the stairs turn. This is the part you live in, so we settle it early.</p>
+  </div></section>
+  <section class="step" data-pose="slab"><div class="copy">
+    <h2>Foundation</h2>
+    <p>Concrete over steel, with the drains already in place. It’s the hardest thing to change later.</p>
+  </div></section>
+  <section class="step" data-pose="ground"><div class="copy">
+    <h2>Ground</h2>
+    <p>The job starts here, with grading. It finishes here too, with pavers, planting and a place to sit.</p>
+  </div></section>
+  <section class="step wide" data-pose="wide"><div class="copy">
+    <h2>One team for all of it</h2>
+    <p>Planning, building, site management and landscaping, from start to finish.</p>
+  </div></section>
+
+  <section id="services" class="services" data-pose="service">
+    <div class="copy">
+      <h2>What we do</h2>
+      <ul id="service-list">
+        <li><button type="button" data-service="residential" aria-expanded="true">Residential construction</button><p>New homes, remodels, and existing spaces made to work better.</p></li>
+        <li><button type="button" data-service="commercial" aria-expanded="false">Commercial remodeling</button><p>Offices, retail and hospitality, planned around how the business runs.</p></li>
+        <li><button type="button" data-service="precon" aria-expanded="false">Pre-construction</button><p>Site assessment, budget and a detailed plan, before anyone picks up a tool.</p></li>
+        <li><button type="button" data-service="site" aria-expanded="false">Site management</button><p>One point of contact for crews, materials and the schedule.</p></li>
+        <li><button type="button" data-service="grading" aria-expanded="false">Grading</button><p>Lots leveled and drained properly, including parking lots.</p></li>
+        <li><button type="button" data-service="landscape" aria-expanded="false">Landscape construction</button><p>Gardens, patios and hardscape that belong to the building.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="solid">
+    <section id="work" class="projects">
+      <div class="side">
+        <h2>Our work</h2>
+        <ul id="project-list"></ul>
+      </div>
+      <div id="project-view" aria-live="polite"></div>
+    </section>
+    <section class="work">
+      <h2>More projects</h2>
+      <div id="work-tabs" role="group" aria-label="Filter projects"></div>
+      <div id="work-grid"></div>
+    </section>
+    <section class="record">
+      <p>We’ve been building since 2018 and have finished more than 200 projects. Clients include BYD, McDonald’s, New Wave Lending Group, RE/MAX, Keller Williams, eXp Realty and Real.</p>
+    </section>
+    <section id="people" class="people">
+      <h2>Call someone directly</h2>
+      <ul>
+        <li><b>David Lieu</b><span>CEO</span><a href="tel:+16262557907">(626) 255-7907</a></li>
+        <li><b>Daniel Fuld</b><span>Business development</span><a href="tel:+19099101898">(909) 910-1898</a></li>
+        <li><b>Sandy Ahn</b><span>Project consultant</span><a href="tel:+16264252163">(626) 425-2163</a></li>
+        <li><b>Maggie Thai</b><span>Project consultant</span><a href="tel:+16262300010">(626) 230-0010</a></li>
+        <li><b>Lily Liv</b><span>Project consultant</span><a href="tel:+16263283908">(626) 328-3908</a></li>
+        <li><b>Brandon Ong</b><span>Project consultant</span><a href="tel:+16263665381">(626) 366-5381</a></li>
+      </ul>
+    </section>
+  </div>
+
+  <section id="contact" class="contact" data-pose="dusk">
+    <div class="copy">
+      <h2>Tell us what you want to build.</h2>
+      <p><a class="btn" href="mailto:contact@fortressdevelopmentinc.com">Email Fortress</a></p>
+      <p class="small">contact@fortressdevelopmentinc.com</p>
+    </div>
+    <footer>
+      <span>© 2018–2026 Fortress Development Inc.</span>
+      <a href="https://www.instagram.com/fortressdevelopmentinc">Instagram</a>
+      <a href="https://www.facebook.com/fortressdevelopmentinc">Facebook</a>
+    </footer>
+  </section>
+</main>
+<dialog id="viewer" aria-label="Project photo">
+  <img alt="">
+  <p aria-live="polite"></p>
+  <button type="button" class="prev">Previous</button>
+  <button type="button" class="next">Next</button>
+  <button type="button" class="close">Close</button>
+</dialog>
+<script type="module" src="/src/projects.js"></script>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

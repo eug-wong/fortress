@@ -1,0 +1,12 @@
+[
+ {"key":"arcadia","name":"New ADU","place":"Arcadia","note":"Framed by the first week of December, with the roof on by the middle of the month.",
+  "panes":[{"img":"adu-framing","r":0.75,"c":"The framing"},{"clip":"arcadia-roof","r":0.5625,"c":"The new roof"}]},
+ {"key":"whittier","name":"House refresh","place":"Whittier","note":"Fresh white walls and dark trim, ready to go on the market. Drag to compare.",
+  "compare":["whittier-before","whittier-after"]},
+ {"key":"kitchen","name":"White oak kitchen","place":"Monterey Park","note":"White oak shaker cabinets around an island made for cooking and company.",
+  "panes":[{"img":"kitchen-white-oak-01","r":0.75,"c":"Toward the range"},{"clip":"kitchen-pan","r":0.75,"c":"Around the room"},{"img":"kitchen-white-oak-02","r":0.75,"c":"Across the island"}]},
+ {"key":"bath","name":"Primary bathroom","place":"La Crescenta","note":"A double vanity with brass fixtures, and a wet room with a freestanding tub.",
+  "panes":[{"img":"bath-vanity","r":0.5625,"c":"The vanity"},{"clip":"bath-walk","r":0.5625,"c":"Walking in"},{"img":"bath-tub","r":0.5625,"c":"The wet room"}]},
+ {"key":"floors","name":"Refinished floors","place":"Eagle Rock","note":"The original hardwood, sanded back and finished in a lighter white oak tone.",
+  "panes":[{"img":"floor-refinish-drum-sander-04","r":0.75,"c":"Sanding"},{"img":"floor-refinish-stripped-03","r":0.75,"c":"Sanded back"},{"img":"floor-refinish-pale-oak-06","r":0.75,"c":"The same room, finished"}]}
+]
