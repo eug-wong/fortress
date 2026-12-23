@@ -7,14 +7,14 @@ import { buildHouse } from './house.js';
 /* ---------- Poses. Heights are metres each layer rises; out is how far walls pull away. ---------- */
 const BASE = {
   metal: 0, deck: 0, rafters: 0, skinL: 0, skinU: 0, out: 0, glass: 0, frameU: 0, upper: 0, frameL: 0, rooms: 0, slab: 0, pergola: 0,
-  spread: 0, shop: 0, yard: 1, survey: 0, works: 0, grading: 0, tx: 2.4, tz: 0, sweep: 14, ink: 0, hour: 10.5, yaw: 32, pitch: 15, dist: 86, ty: 3.8, lift: 0,
+  spread: 0, shop: 0, yard: 1, survey: 0, works: 0, grading: 0, tx: 2.4, tz: 0, sweep: 14, ink: 0, hour: 10.5, yaw: 32, pitch: 15, dist: 86, ty: 3.8, fw: 1, fh: 0.6, fx: 0, fy: 0, floor: 0,
 };
 const p = (o) => ({ ...BASE, ...o });
 const AWAY = { metal: 40, deck: 38, rafters: 36, skinL: 30, skinU: 34, frameU: 34, upper: 32, frameL: 30, rooms: 28, slab: 26 };
 const POSES = {
   hero: p({}),
   roof: p({ metal: 5.4, deck: 3.4, rafters: 1.4, spread: 0.6, yaw: 27, pitch: 17, dist: 82, ty: 7.6 }),
-  walls: p({ metal: 26, deck: 25.5, rafters: 22, skinU: 1.6, out: 2.6, glass: 1.6, yaw: 36, pitch: 18, dist: 92, ty: 4.8 }),
+  walls: p({ metal: 34, deck: 32, rafters: 28, skinU: 1.6, out: 2.6, glass: 1.6, yaw: 36, pitch: 18, dist: 92, ty: 4.8 }),
   frame: p({ metal: 32, deck: 30, rafters: 5, out: 32, glass: 3, frameU: 2.8, upper: 1.2, yaw: 24, pitch: 13, dist: 80, ty: 6.6 }),
   rooms: p({ metal: 34, deck: 32, rafters: 28, skinU: 4, out: 32, frameU: 26, upper: 8.6, frameL: 26, pergola: 30, yaw: 22, pitch: 42, dist: 88, ty: 5 }),
   slab: p({ ...AWAY, out: 32, slab: 4.6, rooms: 26, upper: 28, yaw: 32, pitch: 21, dist: 86, ty: 1.9 }),
@@ -31,8 +31,14 @@ const SERVICES = {
   grading: p({ ...GONE, grading: 1, yaw: 24, pitch: 25, dist: 76, ty: 0.4 }),
   landscape: p({ yaw: 38, pitch: 23, dist: 70, ty: 3.4, tx: 5.0, tz: 2.6 }),
 };
-for (const s of Object.values(SERVICES)) s.lift = 1; // phones: make room for the list
-if (innerWidth <= 820) Object.assign(SERVICES.landscape, { dist: 80, ty: 4.6 });
+// What each scene covers, measured on screen: width, height and centre offset as fractions of the view height.
+// Phones and tablets use it to fit the whole scene into the space the text leaves free.
+const FIT = {
+  hero: [0.99, 0.59, -0.01, 0.05], roof: [1.01, 0.83, -0.01, 0.09], walls: [0.93, 0.57, -0.01, 0.09], frame: [1.03, 0.78, -0.02, 0.06], rooms: [0.91, 0.86, -0.01, 0.06],
+  slab: [0.99, 0.52, -0.01, 0.06], ground: [1.03, 0.62, -0.01, 0.02], wide: [0.74, 0.84, 0, 0.03], dusk: [1.1, 0.59, -0.02, 0.04],
+  residential: [1.13, 0.61, -0.02, 0.04], commercial: [1.26, 0.47, -0.02, 0.05], precon: [1, 0.71, -0.01, 0.05], site: [0.88, 0.59, -0.01, 0.06], grading: [1.1, 0.62, -0.02, 0.03], landscape: [1.19, 0.81, -0.03, 0.02],
+};
+for (const set of [POSES, SERVICES]) for (const k in set) [set[k].fw, set[k].fh, set[k].fx, set[k].fy] = FIT[k];
 const CALLS = {
   roof: [['metalR', [2.4, 8.1, 3.2], 'Standing-seam metal'], ['deck', [4.3, 6.5, 5], 'Plywood deck'], ['rafters', [4.3, 6.2, 4.6], 'Rafters']],
   walls: [['skin4', [2.0, 6.7, 5.6], 'Board and batten'], ['skin10', [12.1, 2.4, 0.9], 'Cedar siding'], ['skin0', [4.1, 2.4, 5.6], 'Limestone']],
@@ -49,6 +55,9 @@ const CALLS = {
 };
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+// Same conditions as the stylesheet: text under the scene, or a phone held sideways.
+const STACK = matchMedia('(max-width: 1100px) and (max-aspect-ratio: 1/1)'), SHORT = matchMedia('(max-height: 520px) and (min-aspect-ratio: 1/1)');
+const touch = matchMedia('(pointer: coarse)').matches;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small = Math.min(innerWidth, innerHeight) < 700 || matchMedia('(pointer: coarse)').matches;
 
@@ -75,7 +84,7 @@ function start() {
   const scene = new THREE.Scene();
   const DAY = new THREE.Color('#d9e4ec'), NIGHT = new THREE.Color('#0d2350'), GOLD = new THREE.Color('#ecd9c8');
   scene.background = DAY.clone();
-  const camera = new THREE.PerspectiveCamera(20, 1, 5, 340);
+  const camera = new THREE.PerspectiveCamera(20, 1, 8, 520);
 
   /* Light: a soft-box studio for reflections, one low sun, and lamps for dusk */
   const pm = new THREE.PMREMGenerator(renderer), studio = new THREE.Scene();
@@ -144,22 +153,25 @@ function start() {
   const target = { ...POSES.hero };
   const secs = $$('[data-pose]').map((el) => ({ el, pose: el.dataset.pose, copy: $('.copy', el) }));
   const solid = $('.solid'), top = $('.top');
-  let marks = [], W = 0, H = 0, solidTop = 0, solidBot = 0;
+  let first = true, scale = 1, sized = '', marks = [], W = 0, H = 0, solidTop = 0, solidBot = 0;
 
   // Where a section's text sits best: centred on desktop, at the bottom edge on phones.
-  const restAt = (s) => (W > 820 ? s.y0 + s.h / 2 - H / 2 : s.y0 + s.h - H);
+  const restAt = (s) => (!STACK.matches ? s.y0 + s.h / 2 - H / 2 : s.y0 + s.h - H);
 
   function measure() {
-    W = innerWidth; H = innerHeight;
+    // A phone's address bar sliding away is not a resize; reacting to it would make the scene jump.
+    if (!touch || W !== innerWidth || Math.abs(H - innerHeight) > 130) { W = innerWidth; H = innerHeight; }
     for (const s of secs) { const r = s.el.getBoundingClientRect(); s.y0 = r.top + scrollY; s.h = r.height; }
     // Each pose holds while its section sits centred, then blends to the next.
     const max = document.documentElement.scrollHeight - H;
     marks = secs.map((s) => ({ ...s, at: Math.min(max, Math.max(0, restAt(s))) }));
     marks[0].at = 0;
+    for (const m of marks) { const t = m.copy.getBoundingClientRect().top; m.floor = getComputedStyle(m.copy).position === 'fixed' ? t : t + scrollY - m.at; } // where the text starts
     const r = solid.getBoundingClientRect(); solidTop = r.top + scrollY; solidBot = r.bottom + scrollY;
+    if (first) cur.floor = marks[0].floor;
     const cw = canvas.clientWidth, ch = canvas.clientHeight;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 1.75) * scale);
-    renderer.setSize(cw, ch, false); composer.setSize(cw, ch, false);
+    const size = [cw, ch, Math.min(devicePixelRatio, 1.75) * scale].join();
+    if (size !== sized) { sized = size; renderer.setPixelRatio(+size.split(',')[2]); renderer.setSize(cw, ch, false); composer.setSize(cw, ch, false); }
     camera.aspect = cw / ch;
     wake();
   }
@@ -172,20 +184,22 @@ function start() {
     while (i < marks.length - 2 && y > marks[i + 1].at) i++;
     const a = marks[i], b = marks[i + 1];
     let t = Math.min(1, Math.max(0, (y - a.at) / Math.max(1, b.at - a.at)));
+    const raw = t;
     const hold = b.pose === 'dusk' || i === 0 ? 0 : 0.16;
     t = Math.min(1, Math.max(0, (t - hold) / (1 - 2 * hold)));
     t = t * t * (3 - 2 * t);
     const A = poseOf(a.pose), B = poseOf(b.pose);
     for (const k of keys) target[k] = A[k] + (B[k] - A[k]) * t;
+    target.floor = a.floor + (b.floor - a.floor) * t;
     // Behind the solid section, jump straight to dusk so the contact view is ready.
-    if (y > solidTop) Object.assign(target, POSES.dusk);
+    if (y > solidTop) Object.assign(target, POSES.dusk, { floor: marks.at(-1).floor });
     active = (t < 0.5 ? a : b).pose;
     for (const s of secs) {
       s.el.classList.toggle('on', s.pose === active);
-      if (s.el.classList.contains('step')) {
-        const r = Math.abs(restAt(s) - y) / (H * 0.62);
-        s.copy.style.opacity = W > 820 ? Math.min(1, Math.max(0, 1.7 - r * 1.7)) : Math.min(1, Math.max(0, 2.1 - r * 2.4));
-      }
+      if (STACK.matches) { // text is pinned under the scene; one block fades out before the next fades in
+        const o = s.pose === 'dusk' ? 1 : y > solidTop ? 0 : s.pose === a.pose ? (b.pose === 'dusk' ? 1 : 1 - (raw - 0.16) / 0.14) : s.pose === b.pose ? (raw - 0.7) / 0.14 : 0;
+        s.copy.style.opacity = Math.min(1, Math.max(0, o)); s.copy.classList.toggle('live', o > 0.5);
+      } else s.copy.style.opacity = s.el.classList.contains('step') ? Math.min(1, Math.max(0, 1.7 - (Math.abs(restAt(s) - y) / (H * 0.62)) * 1.7)) : '';
     }
     top.classList.toggle('on-dark', y > solidBot - 60);
     top.classList.toggle('away', y > solidTop - 80 && y < solidBot - 60);
@@ -194,10 +208,11 @@ function start() {
   /* Drag to look around; it eases back when released */
   const look = { x: 0, y: 0, tx: 0, ty: 0, px: 0, py: 0, tpx: 0, tpy: 0, down: false };
   const interactive = (e) => e.target.closest('a, button, input, dialog, .solid');
-  addEventListener('pointerdown', (e) => { if (e.button || interactive(e) || e.pointerType === 'touch') return; look.down = true; look.sx = e.clientX; look.sy = e.clientY; look.ox = look.tx; look.oy = look.ty; document.body.style.cursor = 'grabbing'; e.preventDefault(); });
+  addEventListener('pointerdown', (e) => { if (e.button || interactive(e)) return; look.down = true; look.sx = e.clientX; look.sy = e.clientY; look.ox = look.tx; look.oy = look.ty; document.body.style.cursor = 'grabbing'; if (e.pointerType !== 'touch') e.preventDefault(); });
   addEventListener('pointermove', (e) => {
-    if (e.pointerType === 'touch') return;
-    if (look.down) { look.tx = look.ox - (e.clientX - look.sx) * 0.28; look.ty = Math.max(-14, Math.min(34, look.oy + (e.clientY - look.sy) * 0.14)); }
+    const finger = e.pointerType === 'touch'; // sideways swipes turn the house, vertical ones scroll
+    if (finger && !look.down) return;
+    if (look.down) { look.tx = look.ox - (e.clientX - look.sx) * (finger ? 0.45 : 0.28); if (!finger) look.ty = Math.max(-14, Math.min(34, look.oy + (e.clientY - look.sy) * 0.14)); }
     else if (!reduced) { look.tpx = (e.clientX / W - 0.5) * -5; look.tpy = (e.clientY / H - 0.5) * 3; }
     wake();
   });
@@ -245,18 +260,22 @@ function start() {
     bloom.intensity = 0.9 * n; shade.material.opacity = 0.2 - 0.15 * low;
 
     const yaw = THREE.MathUtils.degToRad(c.yaw + look.x + look.px), pitch = THREE.MathUtils.degToRad(Math.min(80, Math.max(3, c.pitch + look.y + look.py)));
-    const port = camera.aspect < 1, phone = W <= 820;
-    const d = c.dist * (port ? 0.62 / camera.aspect * 0.98 : Math.max(1, 1.62 / camera.aspect)) * (phone ? 1 + 0.32 * c.lift : 1);
+    const cw = canvas.clientWidth, ch = canvas.clientHeight, fit = STACK.matches || SHORT.matches;
+    let d = c.dist * Math.max(1, 1.62 / camera.aspect), ox = -cw * 0.2, oy = 0;
+    if (fit) { // place the scene in the free part of the screen, whole
+      const [x0, x1, y0, y1] = STACK.matches ? [W * 0.02, W * 0.98, 88, Math.max(200, c.floor - 16)] : [W * 0.45, W * 0.99, 10, H - 10];
+      const k = Math.min((x1 - x0) / c.fw, (y1 - y0) / c.fh); // pixels per unit of FIT
+      d = (c.dist * ch) / k; ox = cw / 2 + c.fx * k - (x0 + x1) / 2; oy = ch / 2 + c.fy * k - (y0 + y1) / 2;
+    }
     v.set(c.tx, c.ty, c.tz);
     camera.position.set(v.x + Math.sin(yaw) * Math.cos(pitch) * d, v.y + Math.sin(pitch) * d, v.z + Math.cos(yaw) * Math.cos(pitch) * d);
     camera.lookAt(v);
-    const cw = canvas.clientWidth, ch = canvas.clientHeight;
-    if (phone) camera.setViewOffset(cw, ch, 0, ch * (0.17 + 0.09 * c.lift), cw, ch); else camera.setViewOffset(cw, ch, -cw * 0.2, 0, cw, ch);
+    camera.setViewOffset(cw, ch, ox, oy, cw, ch);
     camera.updateProjectionMatrix(); camera.updateMatrixWorld();
 
     const shown = active === 'service' ? service : active, settled = Math.abs(cur.ty - target.ty) < 1.2 && Math.abs(cur.dist - target.dist) < 3 && Math.abs(cur.yaw - target.yaw) < 3;
     for (const q of calls) {
-      const on = q.pose === shown && settled && W > 820;
+      const on = q.pose === shown && settled && !fit;
       q.el.classList.toggle('on', on);
       if (q.pose !== shown) continue;
       v.copy(q.at).add(q.part.position).project(camera);
@@ -266,7 +285,7 @@ function start() {
   const v2 = new THREE.Color();
 
   /* ---------- Loop: only draws while something is moving ---------- */
-  let raf = 0, last = 0, scale = 1, slow = 0;
+  let raf = 0, last = 0, slow = 0;
   const intro = performance.now();
   function frame(now) {
     raf = 0;
@@ -289,11 +308,10 @@ function start() {
     }
     if (move > 0 || turn > 0.004) wake();
   }
-  let first = true;
   wake = () => { if (!raf) { if (performance.now() - last > 100) last = performance.now() - 16; raf = requestAnimationFrame(frame); } };
   addEventListener('scroll', wake, { passive: true });
   let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(measure, 60); }).observe(document.body);
   addEventListener('resize', measure);
   measure();
-  if (import.meta.env.DEV) window.__f = { cur, target, renderer, parts, marks: () => marks };
+  if (import.meta.env.DEV) window.__f = { POSES, SERVICES, cur, target, renderer, parts, marks: () => marks };
 }
